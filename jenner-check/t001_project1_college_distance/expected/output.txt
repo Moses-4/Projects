@@ -1,0 +1,208 @@
+                                                   The Jenner System                16:45 Friday, December 4, 2026     1
+
+              Obs    female    ownhome    urban     incomehi    bytest    stwmfg    dist    tuition    ed
+
+                1      Male      Yes        No     <=$25,000     58.2       9.65     0.8      0.78     12
+                2    Female      Yes       Yes      >$25,000     72.5      10.12     1.5      0.62     16
+                3    Female       No       Yes     <=$25,000     49.1       9.31     6.2      0.91     13
+                4      Male       No        No     <=$25,000     63.7      10.84     2.3      0.55     14
+                5    Female      Yes        No      >$25,000     81.4      11.20     7.9      0.70     16
+                6      Male      Yes       Yes      >$25,000     77.9      10.55     0.4      0.66     17
+                7      Male       No       Yes     <=$25,000     45.3       8.95     9.1      0.85     12
+                8    Female       No        No     <=$25,000     55.6       9.78     3.7      0.74     13
+                9    Female      Yes       Yes      >$25,000     88.0      11.62     5.5      0.59     18
+               10      Male      Yes        No      >$25,000     69.2      10.21     6.8      0.81     16
+               11    Female      Yes        No     <=$25,000     61.5       9.99     1.9      0.72     14
+               12      Male       No        No      >$25,000     74.8      10.47     8.4      0.64     16
+               13    Female       No       Yes      >$25,000     66.3      11.05     7.2      0.68     17
+               14      Male      Yes       Yes     <=$25,000     52.9       9.40     2.8      0.88     12
+               15    Female      Yes       Yes     <=$25,000     79.1      10.90     6.1      0.60     18
+               16      Male       No       Yes      >$25,000     83.6      11.35     4.9      0.57     16
+
+                                                   The Jenner System                16:45 Friday, December 4, 2026     2
+
+              Obs    female    ownhome    urban     incomehi    bytest    stwmfg    dist    tuition    ed
+
+                1      Male      Yes        No     <=$25,000     58.2       9.65      8        78      12
+                2    Female      Yes       Yes      >$25,000     72.5      10.12     15        62      16
+                3    Female       No       Yes     <=$25,000     49.1       9.31     62        91      13
+                4      Male       No        No     <=$25,000     63.7      10.84     23        55      14
+                5    Female      Yes        No      >$25,000     81.4      11.20     79         7      16
+                6      Male      Yes       Yes      >$25,000     77.9      10.55      4        66      17
+                7      Male       No       Yes     <=$25,000     45.3       8.95     91        85      12
+                8    Female       No        No     <=$25,000     55.6       9.78     37        74      13
+                9    Female      Yes       Yes      >$25,000     88.0      11.62     55        59      18
+               10      Male      Yes        No      >$25,000     69.2      10.21     68        81      16
+               11    Female      Yes        No     <=$25,000     61.5       9.99     19        72      14
+               12      Male       No        No      >$25,000     74.8      10.47     84        64      16
+               13    Female       No       Yes      >$25,000     66.3      11.05     72        68      17
+               14      Male      Yes       Yes     <=$25,000     52.9       9.40     28        88      12
+               15    Female      Yes       Yes     <=$25,000     79.1      10.90     61         6      18
+               16      Male       No       Yes      >$25,000     83.6      11.35     49        57      16
+
+                                                   The Jenner System                16:45 Friday, December 4, 2026     3
+
+                                   School
+                                     in         Family              State    Distance     Average    Completed
+                           Home     Urban       Income     Test    Hourly      From         state      School
+         Obs    Gender    owner     Area      Per Year    Score     Wage      College     Tuition      Years
+
+           1      Male     Yes        No     <=$25,000     58.2     $9.65        8            $78        12
+           2    Female     Yes       Yes      >$25,000     72.5    $10.12       15            $62        16
+           3    Female      No       Yes     <=$25,000     49.1     $9.31       62            $91        13
+           4      Male      No        No     <=$25,000     63.7    $10.84       23            $55        14
+           5    Female     Yes        No      >$25,000     81.4    $11.20       79             $7        16
+           6      Male     Yes       Yes      >$25,000     77.9    $10.55        4            $66        17
+           7      Male      No       Yes     <=$25,000     45.3     $8.95       91            $85        12
+           8    Female      No        No     <=$25,000     55.6     $9.78       37            $74        13
+           9    Female     Yes       Yes      >$25,000     88.0    $11.62       55            $59        18
+          10      Male     Yes        No      >$25,000     69.2    $10.21       68            $81        16
+          11    Female     Yes        No     <=$25,000     61.5     $9.99       19            $72        14
+          12      Male      No        No      >$25,000     74.8    $10.47       84            $64        16
+          13    Female      No       Yes      >$25,000     66.3    $11.05       72            $68        17
+          14      Male     Yes       Yes     <=$25,000     52.9     $9.40       28            $88        12
+          15    Female     Yes       Yes     <=$25,000     79.1    $10.90       61             $6        18
+          16      Male      No       Yes      >$25,000     83.6    $11.35       49            $57        16
+
+                                                   The Jenner System                16:45 Friday, December 4, 2026     4
+
+                                                  The MEANS Procedure
+
+                                         Analysis Variable : bytest Test Score
+
+                    N            Mean         Std Dev         Maximum         Minimum           Range
+                   ----------------------------------------------------------------------------------
+                   16            67.4            13.0            88.0            45.3            42.7
+                   ----------------------------------------------------------------------------------
+
+                                                   The Jenner System                16:45 Friday, December 4, 2026     5
+
+                                                  The MEANS Procedure
+
+                                      Analysis Variable : stwmfg State Hourly Wage
+
+                    N            Mean         Std Dev         Maximum         Minimum           Range
+                   ----------------------------------------------------------------------------------
+                   16            10.3             0.8            11.6             9.0             2.7
+                   ----------------------------------------------------------------------------------
+
+                                                   The Jenner System                16:45 Friday, December 4, 2026     6
+
+                                                  The MEANS Procedure
+
+                                     Analysis Variable : dist Distance From College
+
+                    N            Mean         Std Dev         Maximum         Minimum           Range
+                   ----------------------------------------------------------------------------------
+                   16            47.2            28.4            91.0             4.0            87.0
+                   ----------------------------------------------------------------------------------
+
+                                                   The Jenner System                16:45 Friday, December 4, 2026     7
+
+                                                  The MEANS Procedure
+
+                                   Analysis Variable : tuition Average state Tuition
+
+                    N            Mean         Std Dev         Maximum         Minimum           Range
+                   ----------------------------------------------------------------------------------
+                   16            63.3            24.7            91.0             6.0            85.0
+                   ----------------------------------------------------------------------------------
+
+                                                   The Jenner System                16:45 Friday, December 4, 2026     8
+
+                                                  The MEANS Procedure
+
+                                     Analysis Variable : ed Completed School Years
+
+                    N            Mean         Std Dev         Maximum         Minimum           Range
+                   ----------------------------------------------------------------------------------
+                   16            15.0             2.1            18.0            12.0             6.0
+                   ----------------------------------------------------------------------------------
+
+                                                   The Jenner System                16:45 Friday, December 4, 2026     9
+
+                                                   The FREQ Procedure
+
+                                                        Gender
+
+                                                                 Cumulative    Cumulative
+                              female    Frequency     Percent     Frequency      Percent
+                              -----------------------------------------------------------
+                              Male             8       50.00             8        50.00
+                              Female           8       50.00            16       100.00
+                                                   The Jenner System                16:45 Friday, December 4, 2026    10
+
+                                                   The FREQ Procedure
+
+                                                       Home owner
+
+                                                                  Cumulative    Cumulative
+                              ownhome    Frequency     Percent     Frequency      Percent
+                              ------------------------------------------------------------
+                              No                7       43.75             7        43.75
+                              Yes               9       56.25            16       100.00
+                                                   The Jenner System                16:45 Friday, December 4, 2026    11
+
+                                                   The FREQ Procedure
+
+                                                  School in Urban Area
+
+                                                                 Cumulative    Cumulative
+                               urban    Frequency     Percent     Frequency      Percent
+                               ----------------------------------------------------------
+                               No              7       43.75             7        43.75
+                               Yes             9       56.25            16       100.00
+                                                   The Jenner System                16:45 Friday, December 4, 2026    12
+
+                                                   The FREQ Procedure
+
+                                                 Family Income Per Year
+
+                                                                   Cumulative    Cumulative
+                             incomehi     Frequency     Percent     Frequency      Percent
+                             --------------------------------------------------------------
+                             >$25,000            8       50.00             8        50.00
+                             <=$25,000           8       50.00            16       100.00
+                                                   The Jenner System                16:45 Friday, December 4, 2026    13
+
+                                                   The FREQ Procedure
+
+                                               Table of female by ownhome
+
+                                          female(Gender)
+                                                    ownhome(Home owner)
+
+                                          Frequency|
+                                          Percent  |
+                                          Row Pct  |
+                                          Col Pct  |No      |Yes     |  Total
+                                          ---------+--------+--------+
+                                          Male     |      4 |      4 |      8
+                                                   |  25.00 |  25.00 |  50.00
+                                                   |  50.00 |  50.00 |
+                                                   |  57.14 |  44.44 |
+                                          ---------+--------+--------+
+                                          Female   |      3 |      5 |      8
+                                                   |  18.75 |  31.25 |  50.00
+                                                   |  37.50 |  62.50 |
+                                                   |  42.86 |  55.56 |
+                                          ---------+--------+--------+
+                                          Total           7        9       16
+                                                      43.75    56.25   100.00
+
+                                                   The Jenner System                16:45 Friday, December 4, 2026    14
+
+                                         School
+                                           in       State    Distance     Average    Completed       Family
+                        Test     Home     Urban    Hourly      From         state      School        Income
+             Gender    Score    owner     Area      Wage      College     Tuition      Years       Per Year
+
+             Female     72.5     Yes       Yes     $10.12       15            $62        16        >$25,000
+             Female     81.4     Yes        No     $11.20       79             $7        16        >$25,000
+             Female     88.0     Yes       Yes     $11.62       55            $59        18        >$25,000
+               Male     69.2     Yes        No     $10.21       68            $81        16        >$25,000
+               Male     74.8      No        No     $10.47       84            $64        16        >$25,000
+             Female     66.3      No       Yes     $11.05       72            $68        17        >$25,000
+             Female     79.1     Yes       Yes     $10.90       61             $6        18       <=$25,000
+               Male     83.6      No       Yes     $11.35       49            $57        16        >$25,000
+

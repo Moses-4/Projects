@@ -1,0 +1,341 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* mock sample standing in for SeatBelts.xls (replaces proc import + libname) */
+4          data Seatbelt;
+5          	input state $ year vmt fatalityrate sb_useage speed70 drinkage21 income age ba08 primary;
+6          	datalines;
+55         ;
+56         run;
+NOTE: DATA WORK.SEATBELT
+
+NOTE: Processing inline DATALINES (48 lines)
+
+NOTE: The data set WORK.SEATBELT has 48 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+57
+58         data Seatbelt0;
+59         	set Seatbelt;
+60         proc format;
+NOTE: DATA WORK.SEATBELT0
+
+
+NOTE: There were 48 observations read from the data set WORK.SEATBELT.
+NOTE: The data set WORK.SEATBELT0 has 48 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+61         	Value Speedlimit	1=">=70"
+62         						0="<70";
+63
+64         	Value Ageover		1=">=21"
+65         						0="<21";
+66
+67         	Value BloodLevel	1="<=0.08%"
+68         						0=">0.08%";
+69
+70         	Value Enforcement	1="Primary"
+71         						0="Not Primary";
+72         run;
+NOTE: PROC FORMAT library=WORK
+
+NOTE: FORMAT Speedlimit defined (2 ranges).
+NOTE: FORMAT Ageover defined (2 ranges).
+NOTE: FORMAT BloodLevel defined (2 ranges).
+NOTE: FORMAT Enforcement defined (2 ranges).
+73         proc print data=Seatbelt0;
+74         format speed70 Speedlimit. drinkage21 Ageover. ba08 BloodLevel.
+75         primary Enforcement.;
+76         run;
+NOTE: PROC PRINT data=WORK.SEATBELT0
+
+
+NOTE: There were 48 observations read from the data set WORK.SEATBELT0.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+77         /* The values of categorical variables were changed to match their
+78         description using proc format and reformatted with the format statement.*/
+79
+80         data Seatbelt1;
+81         	set Seatbelt0;
+82         	label state="State"
+83         		  year="Year"
+84         		  vmt="Traffic Miles/Year"
+85         		  fatalityrate="Fatality Rate"
+86         		  sb_useage="Seat Belt Use"
+87         		  speed70="Speed"
+88         		  drinkage21="Drink Age"
+89         		  income="Income"
+90         		  age="Age"
+91         		  ba08="Blood Alcohol Level"
+92         		  primary="Enforcement";
+93         		  format vmt comma7.;
+94         		  format income dollar8.;
+95         run;
+NOTE: DATA WORK.SEATBELT1
+
+
+NOTE: There were 48 observations read from the data set WORK.SEATBELT0.
+NOTE: The data set WORK.SEATBELT1 has 48 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+96         proc print data=Seatbelt1 label;
+97         format speed70 Speedlimit. drinkage21 Ageover. ba08 BloodLevel.
+98         primary Enforcement.;
+99         run;
+NOTE: PROC PRINT data=WORK.SEATBELT1
+
+
+NOTE: There were 48 observations read from the data set WORK.SEATBELT1.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+100        /* Label statement was used to rename column names. Values were adjusted
+101        so that they would have a dollar sign or commas using the format statment.*/
+102
+103        data Seatbelt2;
+104        	set Seatbelt1;
+105        age=round(age,0.1);
+106        fatalityrate=round(fatalityrate,0.001);
+107        run;
+NOTE: DATA WORK.SEATBELT2
+
+
+NOTE: There were 48 observations read from the data set WORK.SEATBELT1.
+NOTE: The data set WORK.SEATBELT2 has 48 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+108        proc print data=Seatbelt2 label ;
+109        format speed70 Speedlimit. drinkage21 Ageover. ba08 BloodLevel.
+110        primary Enforcement.;
+111        run;
+NOTE: PROC PRINT data=WORK.SEATBELT2
+
+
+NOTE: There were 48 observations read from the data set WORK.SEATBELT2.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+112        /* Values that had to many decimal points were rounded using the
+113        round(variable,how many places).*/
+114
+115        proc sql;
+116         	CREATE TABLE Highest_fatality as
+117         	SELECT state,
+118         		   year,
+119         		   fatalityrate
+120         	FROM Seatbelt2
+121         	GROUP BY state
+122         	HAVING fatalityrate=max(fatalityrate);
+123         quit;
+NOTE: PROC SQL 
+
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table WORK.HIGHEST_FATALITY created, with 6 rows and 3 columns.
+NOTE: PROC SQL statement used.
+124        /* proc sql was used to filter the dataset to get the highest fatality rate
+125        in each state regardless of year. create table= creates a table that can be used
+126        in data step. select= chooses variables to use. from= gets data from.
+127        group by= step is associated with having step. orders ascending data by
+128        that variable. Having= finds specific data.*/
+129
+130        proc sort data=Highest_fatality out=Seatbelt3 NODUPKEY;
+131        by state;
+132        run;
+NOTE: PROC SORT data=WORK.HIGHEST_FATALITY
+
+NOTE: There were 6 observations read from the data set WORK.HIGHEST_FATALITY.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SEATBELT3 has 6 observations and 3 variables.
+NOTE: PROC SORT statement used.
+133        /* proc sort was used to eliminate duplicate states with same fatality
+134        rate from the proc sql table created.*/
+135
+136        proc print data=Seatbelt3 label noobs;
+137        var State Year fatalityrate;
+138        run;
+NOTE: PROC PRINT data=WORK.SEATBELT3
+
+
+NOTE: There were 6 observations read from the data set WORK.SEATBELT3.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+139
+140        proc sql;
+141         	CREATE TABLE Seatbelt4 as
+142         	SELECT *
+143         	FROM Seatbelt
+144         	WHERE year >=1990 and SUBSTR(state,1,1)="C";
+145        quit;
+NOTE: PROC SQL 
+
+NOTE: Table WORK.SEATBELT4 created, with 18 rows and 11 columns.
+NOTE: PROC SQL statement used.
+146
+147        proc print data=Seatbelt4 noobs;
+148        var state year sb_useage;
+149        run;
+NOTE: PROC PRINT data=WORK.SEATBELT4
+
+
+NOTE: There were 18 observations read from the data set WORK.SEATBELT4.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+150        /* proc sql was used to select all the data within the parameters
+151        of the where statement.*/
+152
+153        proc transpose data=Seatbelt4
+154                       out=seatbelt5
+155                       (drop=_label_);
+156           by state;
+157           id year;
+158           var sb_useage;
+159        run;
+NOTE: PROC TRANSPOSE data=WORK.SEATBELT4
+
+NOTE: The data set WORK.SEATBELT5 has 3 observations and 8 variables.
+160        proc print data=seatbelt5 noobs;
+161        run;
+NOTE: PROC PRINT data=WORK.SEATBELT5
+
+
+NOTE: There were 3 observations read from the data set WORK.SEATBELT5.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+162        /* proc transpose allowed for the var (sb_useage) to be converted from a
+163        column to a row and changed the column headings to years using the id
+164        statement. by statement included the state variable but it wasnt transposed.*/
+165
+166        proc means maxdec=1 data=Seatbelt2 N Mean STDDEV Max Min NMISS;
+167        var vmt;
+168        run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+169        proc means data=Seatbelt0 N Mean STDDEV Max Min NMISS;
+170        var fatalityrate;
+171        run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+172        proc means maxdec=1 data=Seatbelt2 N Mean STDDEV Max Min NMISS;
+173        var sb_useage;
+174        run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+175        proc means maxdec=1 data=Seatbelt2 N Mean STDDEV Max Min NMISS;
+176        var income;
+177        run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+178        proc means maxdec=1 data=Seatbelt2 N Mean STDDEV Max Min NMISS;
+179        var age;
+180        run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+181        /* proc means was used to get statistical information for each numeric
+182        variable.*/
+183
+184        proc means maxdec=1 data=Seatbelt2 N Mean Max Min NMISS ;
+185        var vmt fatalityrate sb_useage income age;
+186        class state;
+187        format speed70 Speedlimit. drinkage21 Ageover. ba08 BloodLevel.
+188        primary Enforcement.;
+189        run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+190        proc means maxdec=1 data=Seatbelt2 N Mean Max Min NMISS ;
+191        var vmt fatalityrate sb_useage income age;
+192        class speed70;
+193        format speed70 Speedlimit. drinkage21 Ageover. ba08 BloodLevel.
+194        primary Enforcement.;
+195        run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+196        proc means maxdec=1 data=Seatbelt2 N Mean Max Min NMISS ;
+197        var vmt fatalityrate sb_useage income age;
+198        class drinkage21;
+199        format speed70 Speedlimit. drinkage21 Ageover. ba08 BloodLevel.
+200        primary Enforcement.;
+201        run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+202        proc means maxdec=1 data=Seatbelt2 N Mean Max Min NMISS ;
+203        var vmt fatalityrate sb_useage income age;
+204        class ba08;
+205        format speed70 Speedlimit. drinkage21 Ageover. ba08 BloodLevel.
+206        primary Enforcement.;
+207        run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+208        proc means maxdec=1 data=Seatbelt2 N Mean Max Min NMISS ;
+209        var vmt fatalityrate sb_useage income age;
+210        class primary;
+211        format speed70 Speedlimit. drinkage21 Ageover. ba08 BloodLevel.
+212        primary Enforcement.;
+213        run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+214        /* proc means was used to get statistics of each numeric variables by
+215        each categorical variables.*/
+216
+217        proc univariate data=Seatbelt2 noprint;
+218        histogram vmt;
+219        histogram vmt/kernel;
+220        run;
+NOTE: PROC UNIVARIATE
+NOTE: ODS plot written: ./ods_output/univariate_histogram_vmt.svg
+NOTE: ODS plot written: ./ods_output/univariate_histogram_vmt1.svg
+221        proc univariate data=Seatbelt2 noprint;
+222        histogram fatalityrate;
+223        histogram fatalityrate/kernel;
+224        run;
+NOTE: PROC UNIVARIATE
+NOTE: ODS plot written: ./ods_output/univariate_histogram_fatalityrate.svg
+NOTE: ODS plot written: ./ods_output/univariate_histogram_fatalityrate1.svg
+225        proc univariate data=Seatbelt2 noprint;
+226        histogram sb_useage;
+227        histogram sb_useage/kernel;
+228        run;
+NOTE: PROC UNIVARIATE
+NOTE: ODS plot written: ./ods_output/univariate_histogram_sb_useage.svg
+NOTE: ODS plot written: ./ods_output/univariate_histogram_sb_useage1.svg
+229        proc univariate data=Seatbelt2 noprint;
+230        histogram income;
+231        histogram income/kernel;
+232        run;
+NOTE: PROC UNIVARIATE
+NOTE: ODS plot written: ./ods_output/univariate_histogram_income.svg
+NOTE: ODS plot written: ./ods_output/univariate_histogram_income1.svg
+233        proc univariate data=Seatbelt2 noprint;
+234        histogram age;
+235        histogram age/kernel;
+236        run;
+NOTE: PROC UNIVARIATE
+NOTE: ODS plot written: ./ods_output/univariate_histogram_age.svg
+NOTE: ODS plot written: ./ods_output/univariate_histogram_age1.svg
+237        /* proc univariate step was used to create histograms and density plots
+238        for numeric variables.*/
+239
+240        proc print data=Seatbelt2 label;
+241        var year vmt fatalityrate sb_useage speed70 drinkage21 income age ba08 primary;
+242        ID state;
+243        where sb_useage>0.5 and age>35 and income>28000;
+244        format speed70 Speedlimit. drinkage21 Ageover. ba08 BloodLevel.
+245        primary Enforcement.;
+246        run;
+NOTE: PROC PRINT data=WORK.SEATBELT2
+
+
+NOTE: There were 6 observations read from the data set WORK.SEATBELT2.
+      WHERE (sb_useage>0.5) and (age>35) and (income>28000);
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+247        /* This creates a partial output of a dataset*/

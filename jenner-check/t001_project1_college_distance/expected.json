@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-04T16:46:26.561385Z",
+  "_captured_run_id": "r_f7547f58e1704e3e94024986fcca2d99",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.COLLEGEDISTANCEWEST has 16 observations and 9 variables.",
+    "NOTE: The data set WORK.COLLEGEDISTANCEWEST0 has 16 observations and 9 variables.",
+    "NOTE: The data set WORK.COLLEGEDISTANCEWEST1 has 16 observations and 9 variables.",
+    "NOTE: The data set WORK.COLLEGEDISTANCEWEST2 has 16 observations and 9 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
