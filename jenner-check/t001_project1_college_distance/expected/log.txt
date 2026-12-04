@@ -1,0 +1,257 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* mock sample standing in for CollegeDistanceWest.xls (replaces libname + proc import) */
+4          data CollegeDistanceWest;
+5          	input female ownhome urban incomehi bytest stwmfg dist tuition ed;
+6          	datalines;
+23         ;
+24         run;
+NOTE: DATA WORK.COLLEGEDISTANCEWEST
+
+NOTE: Processing inline DATALINES (16 lines)
+
+NOTE: The data set WORK.COLLEGEDISTANCEWEST has 16 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+25
+26         data CollegeDistanceWest0;
+27         	set CollegeDistanceWest;
+28         proc format;
+NOTE: DATA WORK.COLLEGEDISTANCEWEST0
+
+
+NOTE: There were 16 observations read from the data set WORK.COLLEGEDISTANCEWEST.
+NOTE: The data set WORK.COLLEGEDISTANCEWEST0 has 16 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+29         	Value gender		0="Male"
+30         						1="Female";
+31
+32         	Value homeowner		0="No"
+33         						1="Yes";
+34
+35         	Value urbanarea		0="No"
+36         						1="Yes";
+37
+38         	Value highincome	0=">$25,000"
+39         						1="<=$25,000";
+40         run;
+NOTE: PROC FORMAT library=WORK
+
+NOTE: FORMAT gender defined (2 ranges).
+NOTE: FORMAT homeowner defined (2 ranges).
+NOTE: FORMAT urbanarea defined (2 ranges).
+NOTE: FORMAT highincome defined (2 ranges).
+41         proc print data=collegedistancewest0;
+42         format female gender. ownhome homeowner. urban urbanarea. incomehi highincome.;
+43         run;
+NOTE: PROC PRINT data=WORK.COLLEGEDISTANCEWEST0
+
+
+NOTE: There were 16 observations read from the data set WORK.COLLEGEDISTANCEWEST0.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+44         /* The set satatement was used to work with the exisitng data and data step
+45         was used to add more to the exisitng data. The Proc format procedure and Value
+46         were used to change the categorical values of 0 and 1 to their actual values.
+47         A proc print statment was used to print the data I created and the format procedure
+48         formatted the data for the variables to the ones I created in the value step.*/
+49
+50         data CollegeDistanceWest1;
+51         	set CollegeDistanceWest0;
+52         	tuition=compress(tuition,".");
+53         	dist=compress(dist,".");
+54         run;
+NOTE: DATA WORK.COLLEGEDISTANCEWEST1
+
+NOTE: Numeric values have been converted to character values at the places given by: (Line):(Column).
+      52:19   53:16
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+
+NOTE: There were 16 observations read from the data set WORK.COLLEGEDISTANCEWEST0.
+NOTE: The data set WORK.COLLEGEDISTANCEWEST1 has 16 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+55         proc print data=collegedistancewest1;
+56         format female gender. ownhome homeowner. urban urbanarea. incomehi highincome.;
+57         run;
+NOTE: PROC PRINT data=WORK.COLLEGEDISTANCEWEST1
+
+
+NOTE: There were 16 observations read from the data set WORK.COLLEGEDISTANCEWEST1.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+58         /* A compress function was used so the decimal would be removed of some of the
+59         numeric variables.*/
+60
+61         data CollegeDistanceWest2;
+62         	set CollegeDistanceWest1;
+63         	label female="Gender"
+64         		  bytest="Test Score"
+65         		  ownhome="Home owner"
+66         		  urban="School in Urban Area"
+67         		  stwmfg="State Hourly Wage"
+68         		  dist="Distance From College"
+69         		  tuition="Average state Tuition"
+70         		  ed="Completed School Years"
+71         		  incomehi="Family Income Per Year";
+72         		  format stwmfg dollar6.2;
+73         		  format tuition dollar8.;
+74         run;
+NOTE: DATA WORK.COLLEGEDISTANCEWEST2
+
+
+NOTE: There were 16 observations read from the data set WORK.COLLEGEDISTANCEWEST1.
+NOTE: The data set WORK.COLLEGEDISTANCEWEST2 has 16 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+75         proc print data=collegedistancewest2 label;
+76         format female gender. ownhome homeowner. urban urbanarea. incomehi highincome.;
+77         run;
+NOTE: PROC PRINT data=WORK.COLLEGEDISTANCEWEST2
+
+
+NOTE: There were 16 observations read from the data set WORK.COLLEGEDISTANCEWEST2.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+78         /* a label statement was used to change the names of the variables and variables
+79         with a money value were formatted using the dollar format.*/
+80
+81         proc means maxdec=1 data=collegedistancewest2 N Mean STDDEV Max Min Range;
+82         var bytest;
+83         run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+84
+85         proc means maxdec=1 data=collegedistancewest2 N Mean STDDEV Max Min Range;
+86         var stwmfg;
+87         run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+88
+89         proc means maxdec=1 data=collegedistancewest2 N Mean STDDEV Max Min Range;
+90         var dist;
+91         run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+92
+93         proc means maxdec=1 data=collegedistancewest2 N Mean STDDEV Max Min Range;
+94         var tuition;
+95         run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+96
+97         proc means maxdec=1 data=collegedistancewest2 N Mean STDDEV Max Min Range;
+98         var ed;
+99         run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+100        /* proc means statements were ran on each numeric variable to get descriptive
+101        statistics. The maxdec procedure allowed for just one integer after the
+102        decimal point.*/
+103
+104        proc freq data=collegedistancewest2;
+105        tables female;
+106        format female gender.;
+107        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+108
+109        proc freq data=collegedistancewest2;
+110        tables ownhome;
+111        format ownhome homeowner.;
+112        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+113
+114        proc freq data=collegedistancewest2;
+115        tables urban;
+116        format urban urbanarea.;
+117        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+118
+119        proc freq data=collegedistancewest2;
+120        tables incomehi;
+121        format incomehi highincome.;
+122        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+123
+124        proc freq data=collegedistancewest2;
+125        tables female*ownhome;
+126        format female gender. ownhome homeowner.;
+127        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+128        /* one and two way frequency tables were ran on categorical variables using
+129        the proc freq statement. For one way frequency tables, the tables statement
+130        follwed by a single variable were used. For two way frequency tables, two
+131        variables with an asterik in the middle is used.*/
+132
+133        proc univariate data=collegedistancewest2 noprint;
+134        histogram bytest;
+135        histogram bytest/kernel;
+136        run;
+NOTE: PROC UNIVARIATE
+NOTE: ODS plot written: ./ods_output/univariate_histogram_bytest.svg
+NOTE: ODS plot written: ./ods_output/univariate_histogram_bytest1.svg
+137
+138        proc univariate data=collegedistancewest2 noprint;
+139        histogram stwmfg;
+140        histogram stwmfg/kernel;
+141        run;
+NOTE: PROC UNIVARIATE
+NOTE: ODS plot written: ./ods_output/univariate_histogram_stwmfg.svg
+NOTE: ODS plot written: ./ods_output/univariate_histogram_stwmfg1.svg
+142
+143        proc univariate data=collegedistancewest2 noprint;
+144        histogram dist;
+145        histogram dist/kernel;
+146        run;
+NOTE: PROC UNIVARIATE
+NOTE: ODS plot written: ./ods_output/univariate_histogram_dist.svg
+NOTE: ODS plot written: ./ods_output/univariate_histogram_dist1.svg
+147
+148        proc univariate data=collegedistancewest2 noprint;
+149        histogram tuition;
+150        histogram tuition/kernel;
+151        run;
+NOTE: PROC UNIVARIATE
+NOTE: ODS plot written: ./ods_output/univariate_histogram_tuition.svg
+NOTE: ODS plot written: ./ods_output/univariate_histogram_tuition1.svg
+152
+153        proc univariate data=collegedistancewest2 noprint;
+154        histogram ed;
+155        histogram ed/kernel;
+156        run;
+NOTE: PROC UNIVARIATE
+NOTE: ODS plot written: ./ods_output/univariate_histogram_ed.svg
+NOTE: ODS plot written: ./ods_output/univariate_histogram_ed1.svg
+157        /* To create histogram and density plots for each numeric variable, the proc
+158        univariate with histogram and histogram/kernel statements were used.*/
+159
+160        proc print data=collegedistancewest2 label;
+161        var bytest ownhome urban stwmfg dist tuition ed incomehi;
+162        ID female;
+163        where stwmfg>10.00 and ed>15 and dist>5;
+164        format female gender. ownhome homeowner. urban urbanarea. incomehi highincome.;
+165        run;
+NOTE: PROC PRINT data=WORK.COLLEGEDISTANCEWEST2
+
+
+NOTE: There were 8 observations read from the data set WORK.COLLEGEDISTANCEWEST2.
+      WHERE (stwmfg>10) and (ed>15) and (dist>5);
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+166        /* A partial output of the finalized data was made by setting parameters
+167        of which data would be displayed.*/

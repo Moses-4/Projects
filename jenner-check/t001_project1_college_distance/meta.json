@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_project1_college_distance",
+  "source_file": "Project 1.sas",
+  "source_blob_sha": "5397e9fd88b2644450cb19e27c63fb7e421a3429",
+  "source_commit": "05da31eb9d4573bcc47aa3763a15fa2c3415f1b2",
+  "notes": "Descriptive stats, formats, labels, FREQ, UNIVARIATE histograms; the xls import replaced by a 16-row inline sample; ODS RTF duplicate section omitted"
+}

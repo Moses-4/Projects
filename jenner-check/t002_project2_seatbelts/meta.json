@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_project2_seatbelts",
+  "source_file": "Project 2.sas",
+  "source_blob_sha": "c0b9e4c557b9878c5b8e63c02808a99dae7ba202",
+  "source_commit": "05da31eb9d4573bcc47aa3763a15fa2c3415f1b2",
+  "notes": "Formats, PROC SQL, SORT NODUPKEY, TRANSPOSE, MEANS by class, histograms; the xls import replaced by a 48-row inline sample; ODS PDF duplicate section omitted"
+}
